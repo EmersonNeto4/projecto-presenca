@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Projecto Presença — Coimbra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0a0a0a;
+      --fg: #f0ece4;
+      --fg-muted: rgba(240,236,228,0.45);
+      --fg-faint: rgba(240,236,228,0.12);
+      --fg-border: rgba(240,236,228,0.08);
+      --display: 'Bebas Neue', sans-serif;
+      --body: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.25rem 2.5rem;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--fg-border);
+    }
+    .logo-area { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .logo-svg { width: 32px; height: 32px; }
+    .logo-text-wrap { display: flex; flex-direction: column; }
+    .logo-name { font-family: var(--display); font-size: 18px; letter-spacing: 3px; color: var(--fg); }
+    .logo-sub { font-size: 9px; letter-spacing: 4px; color: var(--fg-muted); text-transform: uppercase; }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav ul a { color: var(--fg-muted); text-decoration: none; font-size: 13px; letter-spacing: 1px; transition: color 0.2s; }
+    nav ul a:hover { color: var(--fg); }
+    .nav-cta {
+      background: var(--fg); color: var(--bg);
+      border: none; padding: 9px 22px;
+      font-family: var(--body); font-size: 13px; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+      padding: 5rem 2.5rem 4rem;
+    }
+    .hero-label {
+      font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--fg-muted); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .hero-label::before {
+      content: ''; display: inline-block;
+      width: 28px; height: 0.5px; background: rgba(240,236,228,0.25);
+    }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(60px, 7.5vw, 96px);
+      line-height: 0.93; letter-spacing: 1px; color: var(--fg);
+      margin-bottom: 1.5rem;
+    }
+    h1 .dim { color: rgba(240,236,228,0.2); }
+    .hero-desc {
+      font-size: 15px; line-height: 1.75;
+      color: var(--fg-muted); max-width: 400px; margin-bottom: 2.25rem;
+    }
+    .hero-btns { display: flex; gap: 12px; }
+    .btn-primary {
+      background: var(--fg); color: var(--bg);
+      border: none; padding: 14px 30px;
+      font-family: var(--body); font-size: 14px; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-ghost {
+      background: transparent; color: var(--fg);
+      border: 0.5px solid rgba(240,236,228,0.25);
+      padding: 14px 30px;
+      font-family: var(--body); font-size: 14px;
+      cursor: pointer; letter-spacing: 0.5px;
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: rgba(240,236,228,0.5); }
+
+    /* ── HERO CARDS ── */
+    .hero-visual { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ecard {
+      background: var(--fg-faint);
+      border: 0.5px solid var(--fg-border);
+      padding: 1.25rem; position: relative;
+      animation: fadeUp 0.7s ease both;
+    }
+    .ecard:nth-child(1) { animation-delay: 0.1s; }
+    .ecard:nth-child(2) { animation-delay: 0.2s; margin-top: 28px; }
+    .ecard:nth-child(3) { animation-delay: 0.3s; }
+    .ecard:nth-child(4) { animation-delay: 0.4s; margin-top: -28px; }
+    .ecard.feat { background: rgba(240,236,228,0.07); border-color: rgba(240,236,228,0.14); }
+    .ecard-tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 8px; }
+    .ecard-title { font-family: var(--display); font-size: 22px; color: var(--fg); line-height: 1.1; margin-bottom: 8px; }
+    .ecard-date { font-size: 12px; color: var(--fg-muted); }
+    .ecard-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--fg); opacity: 0.2;
+      position: absolute; top: 1rem; right: 1rem;
+    }
+    .ecard.feat .ecard-dot { opacity: 0.9; }
+
+    /* ── STATS ── */
+    .stats-bar {
+      border-top: 0.5px solid var(--fg-border);
+      border-bottom: 0.5px solid var(--fg-border);
+    }
+    .stats-inner {
+      display: flex; max-width: 1200px; margin: 0 auto;
+    }
+    .stat {
+      flex: 1; padding: 2rem 2.5rem;
+      border-right: 0.5px solid var(--fg-border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--display); font-size: 44px; color: var(--fg); line-height: 1; }
+    .stat-label { font-size: 12px; letter-spacing: 1px; color: var(--fg-muted); margin-top: 4px; }
+
+    /* ── EVENTS SECTION ── */
+    .section { max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: flex-end;
+      margin-bottom: 2rem;
+      border-bottom: 0.5px solid var(--fg-border);
+      padding-bottom: 1rem;
+    }
+    .section-title { font-family: var(--display); font-size: 40px; color: var(--fg); letter-spacing: 1px; }
+    .section-more { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--fg-muted); text-decoration: none; transition: color 0.2s; }
+    .section-more:hover { color: var(--fg); }
+    .events-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--fg-faint);
+    }
+    .event-item {
+      background: var(--bg); padding: 1.75rem 1.5rem;
+      cursor: pointer; transition: background 0.2s;
+    }
+    .event-item:hover { background: rgba(240,236,228,0.03); }
+    .event-num { font-family: var(--display); font-size: 11px; letter-spacing: 2px; color: rgba(240,236,228,0.18); margin-bottom: 1rem; }
+    .event-name { font-family: var(--display); font-size: 28px; color: var(--fg); line-height: 1.1; margin-bottom: 6px; }
+    .event-meta { font-size: 12px; color: var(--fg-muted); }
+    .event-type {
+      display: inline-block; margin-top: 1rem;
+      font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 4px 10px; border: 0.5px solid rgba(240,236,228,0.15);
+      color: var(--fg-muted);
+    }
+
+    /* ── ABOUT ── */
+    .about { max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem; }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+      border-top: 0.5px solid var(--fg-border); padding-top: 3rem;
+    }
+    .about-title { font-family: var(--display); font-size: 40px; color: var(--fg); line-height: 1; margin-bottom: 1.5rem; }
+    .about-text { font-size: 15px; line-height: 1.8; color: var(--fg-muted); margin-bottom: 1.25rem; }
+    .about-values { display: flex; flex-direction: column; gap: 1.25rem; }
+    .about-value {
+      padding: 1.25rem;
+      border: 0.5px solid var(--fg-border);
+      transition: border-color 0.2s;
+    }
+    .about-value:hover { border-color: rgba(240,236,228,0.2); }
+    .about-value-title { font-family: var(--display); font-size: 18px; color: var(--fg); margin-bottom: 6px; letter-spacing: 1px; }
+    .about-value-text { font-size: 13px; color: var(--fg-muted); line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    .contact { max-width: 1200px; margin: 0 auto; padding: 4rem 2.5rem; }
+    .contact-inner {
+      border-top: 0.5px solid var(--fg-border);
+      padding-top: 3rem;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 4rem;
+    }
+    .contact-left { flex: 1; }
+    .contact-title { font-family: var(--display); font-size: 40px; color: var(--fg); margin-bottom: 1rem; }
+    .contact-desc { font-size: 15px; color: var(--fg-muted); line-height: 1.7; max-width: 360px; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 12px;
+      font-size: 14px; color: var(--fg-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .contact-link:hover { color: var(--fg); }
+    .contact-link-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(240,236,228,0.25); min-width: 80px; }
+    .contact-right { flex: 1; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 6px; }
+    .form-group input, .form-group textarea {
+      width: 100%; background: transparent;
+      border: 0.5px solid var(--fg-border);
+      color: var(--fg); font-family: var(--body); font-size: 14px;
+      padding: 12px 14px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: rgba(240,236,228,0.3); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--fg); color: var(--bg);
+      border: none; padding: 14px 32px;
+      font-family: var(--body); font-size: 14px; font-weight: 500;
+      cursor: pointer; letter-spacing: 0.5px; transition: opacity 0.2s;
+      width: 100%;
+    }
+    .form-submit:hover { opacity: 0.85; }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 0.5px solid var(--fg-border);
+      padding: 2rem 2.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .footer-brand { font-family: var(--display); font-size: 13px; letter-spacing: 3px; color: rgba(240,236,228,0.25); }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a { font-size: 12px; color: rgba(240,236,228,0.3); text-decoration: none; letter-spacing: 1px; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--fg-muted); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 2.5rem; padding: 3rem 1.5rem; }
+      .hero-visual { display: none; }
+      .stats-inner { flex-wrap: wrap; }
+      .stat { flex: 1 1 45%; }
+      .events-grid { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .contact-inner { flex-direction: column; gap: 2rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      nav { padding: 1rem 1.5rem; }
+      .section, .about, .contact { padding: 3rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo-area">
+      <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="6" width="14" height="6" fill="white"/>
+        <rect x="24" y="6" width="6" height="14" fill="white"/>
+        <rect x="10" y="12" width="6" height="8" fill="white"/>
+        <rect x="10" y="20" width="14" height="6" fill="white"/>
+        <rect x="10" y="26" width="6" height="8" fill="white"/>
+        <rect x="16" y="28" width="8" height="6" fill="white"/>
+      </svg>
+      <div class="logo-text-wrap">
+        <span class="logo-name">PROJECTO</span>
+        <span class="logo-sub">Presença</span>
+      </div>
+    </a>
+    <ul>
+      <li><a href="#eventos">Eventos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-cta" onclick="document.getElementById('eventos').scrollIntoView({behavior:'smooth'})">Ver Agenda</button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-label">Coimbra · Organização de Eventos</div>
+      <h1>CRIAR <span class="dim">É</span><br>ESTAR<br>PRESENTE</h1>
+      <p class="hero-desc">Somos uma organização de Coimbra dedicada a criar experiências que ficam na memória — concertos, exposições, noites culturais e muito mais.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="document.getElementById('eventos').scrollIntoView({behavior:'smooth'})">Próximos Eventos</button>
+        <button class="btn-ghost" onclick="document.getElementById('sobre').scrollIntoView({behavior:'smooth'})">Sobre nós</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ecard feat">
+        <div class="ecard-dot"></div>
+        <div class="ecard-tag">Em destaque</div>
+        <div class="ecard-title">NOITE DE ABERTURA</div>
+        <div class="ecard-date">Em breve · Coimbra</div>
+      </div>
+      <div class="ecard">
+        <div class="ecard-dot"></div>
+        <div class="ecard-tag">Cultura</div>
+        <div class="ecard-title">EXPO URBANA</div>
+        <div class="ecard-date">Em breve · Centro</div>
+      </div>
+      <div class="ecard">
+        <div class="ecard-dot"></div>
+        <div class="ecard-tag">Música</div>
+        <div class="ecard-title">LIVE SESSION</div>
+        <div class="ecard-date">Em breve · TBD</div>
+      </div>
+      <div class="ecard feat">
+        <div class="ecard-dot"></div>
+        <div class="ecard-tag">Arte</div>
+        <div class="ecard-title">INSTALAÇÃO</div>
+        <div class="ecard-date">Em breve · Coimbra</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat fade-in">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Eventos realizados</div>
+      </div>
+      <div class="stat fade-in">
+        <div class="stat-num">800+</div>
+        <div class="stat-label">Pessoas presentes</div>
+      </div>
+      <div class="stat fade-in">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Parceiros locais</div>
+      </div>
+      <div class="stat fade-in">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Cidade. Coimbra.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EVENTS -->
+  <section class="section" id="eventos">
+    <div class="section-header">
+      <div class="section-title">PRÓXIMOS EVENTOS</div>
+      <a href="#contacto" class="section-more">Contactar →</a>
+    </div>
+    <div class="events-grid">
+      <div class="event-item fade-in">
+        <div class="event-num">01</div>
+        <div class="event-name">NOITE DE ABERTURA</div>
+        <div class="event-meta">Em breve · Coimbra</div>
+        <div class="event-type">Lançamento</div>
+      </div>
+      <div class="event-item fade-in">
+        <div class="event-num">02</div>
+        <div class="event-name">EXPO URBANA</div>
+        <div class="event-meta">Em breve · Centro</div>
+        <div class="event-type">Arte & Cultura</div>
+      </div>
+      <div class="event-item fade-in">
+        <div class="event-num">03</div>
+        <div class="event-name">LIVE SESSION</div>
+        <div class="event-meta">Em breve · TBD</div>
+        <div class="event-type">Música ao vivo</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="sobre">
+    <div class="about-inner">
+      <div>
+        <div class="about-title fade-in">QUEM<br>SOMOS</div>
+        <p class="about-text fade-in">O Projecto Presença nasceu em Coimbra com um propósito simples: criar momentos que as pessoas não esquecem. Acreditamos que os eventos são uma forma de cultura, de comunidade e de identidade.</p>
+        <p class="about-text fade-in">Trabalhamos com artistas, espaços e parceiros locais para construir experiências únicas — desde concertos íntimos a exposições de arte, noites temáticas e muito mais.</p>
+      </div>
+      <div class="about-values">
+        <div class="about-value fade-in">
+          <div class="about-value-title">PRESENÇA</div>
+          <div class="about-value-text">Cada evento é um convite a estar — de corpo e alma — no momento.</div>
+        </div>
+        <div class="about-value fade-in">
+          <div class="about-value-title">COMUNIDADE</div>
+          <div class="about-value-text">Coimbra é a nossa casa. Crescemos com a cidade e para a cidade.</div>
+        </div>
+        <div class="about-value fade-in">
+          <div class="about-value-title">CRIATIVIDADE</div>
+          <div class="about-value-text">Cada projeto é pensado do zero, sem fórmulas, sem atalhos.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contacto">
+    <div class="contact-inner">
+      <div class="contact-left fade-in">
+        <div class="contact-title">FALA<br>CONNOSCO</div>
+        <p class="contact-desc">Tens um espaço, uma ideia ou queres colaborar? Entra em contacto — adoramos ouvir propostas.</p>
+        <div class="contact-links">
+          <a href="mailto:geral@projectopresenca.pt" class="contact-link">
+            <span class="contact-link-label">Email</span>
+            geral@projectopresenca.pt
+          </a>
+          <a href="https://instagram.com/projectopresenca" class="contact-link" target="_blank">
+            <span class="contact-link-label">Instagram</span>
+            @projectopresenca
+          </a>
+          <a href="#" class="contact-link">
+            <span class="contact-link-label">Localização</span>
+            Coimbra, Portugal
+          </a>
+        </div>
+      </div>
+      <div class="contact-right fade-in">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="O teu nome"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="email@exemplo.com"/>
+        </div>
+        <div class="form-group">
+          <label>Mensagem</label>
+          <textarea placeholder="A tua mensagem..."></textarea>
+        </div>
+        <button class="form-submit">Enviar mensagem</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">PROJECTO PRESENÇA · COIMBRA</div>
+    <div class="footer-links">
+      <a href="https://instagram.com/projectopresenca" target="_blank">Instagram</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#sobre">Sobre</a>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
